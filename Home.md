@@ -47,7 +47,7 @@ Contains any number of `Tag` elements.
 The opposite of `ShowEntity`, hides a previously-revealed card entity. This is expected to set a GameTag on the `entity` attribute through the `tag` and `value` attributes.
 
 #### `Action`
-A container for a game action (an event in the game). The `entity` attribute is required. The `type` attribute is required and contains the type of action. The `index` attribute is optional and defaults to `-1` (which may then be ignored), and contains the index at which the action was performed. Can contain any amount of `TagChange`, `MetaData` or nested `Action` tags.
+A container for a game action (an event in the game). The `entity` attribute is required. The `type` attribute is required and contains the type of action. The `index` attribute is optional and defaults to `-1` (which may then be ignored), and contains the index at which the action was performed. The `target` contains an entity ID and defaults to `0`. Can contain any amount of `TagChange`, `MetaData` or nested `Action` tags.
 
 #### `TagChange`
 Defines a change in the value of a game tag. The required `entity` attribute points to the entity in question. The required `tag` attribute is a game tag. The required `value` attribute contains the new value of the tag.
