@@ -13,6 +13,8 @@ The basics:
  * `hh:mm:ss` (eg. `10:25:12`)
  * A UNIX epoch with second resolution (eg. `1440150278`). Note that it is generally impossible to get the full datetime from the Power.log file, hence why this isn't default.
 
+For validation, a DTD is available in the repository:
+https://github.com/HearthSim/powerlog/blob/master/powerlog.dtd
 
 ## Entity IDs
 Whenever an attribute is named `entity`, that attribute contains an entity ID. This is a numeric ID which should point to an entity's id which has been previously declared in the `id` attribute of a `GameEntity`, `Player` or `FullEntity` element.
