@@ -35,7 +35,7 @@ The Power.log format outputs human-readable string values for some tag types. Co
 Defines a base Game entity at the beginning of a game. The equivalent of `GameEntity` in Power.log. Has a required `id` attribute, equivalent to the `EntityID` (supposedly will always be `1`). In full games, should always be the first child of the `Game` element. Contains any number of `Tag` tags.
 
 #### `Player`
-Defines a Player entity at the beginning of a game. Has a required `id` and `playerID` attribute, as set by Power.log. Has optional `accountHi` and `accountLo` attributes. Contains any number of `Tag` tags. 
+Defines a Player entity at the beginning of a game. Has a required `id` and `playerID` attribute, as set by Power.log. Has optional `accountHi` and `accountLo` attributes. Has optional `name` attribute which can be guessed with stateful parsing of the log files. Contains any number of `Tag` tags. 
 
 #### `FullEntity`
 Defines a card entity. Has a required `id` attribute. Has an optional `cardID` attribute. Contains any number of `Tag` tags.
@@ -65,7 +65,7 @@ Contains a `META_DATA` token of information. The `meta`, `data` and `info` attri
 Some player input involves choices. This is seen every game during mulligan, as well as with Druid "Choose One" cards as well as Tracking. This subsystem may not be omitted.
 
 #### `Choices`
-Represents a set of choices the player has. The `type` attribute is required and represents the type of choice the player has (`MULLIGAN` lets you choose more than one card, while `GENERIC` only lets you choose one).
+Represents a set of choices the player has. The `type` attribute is required and represents, using a numeric ChoiceType value, the type of choice the player has (`MULLIGAN` lets you choose more than one card, while `GENERIC` only lets you choose one).
 The `min` and `max` attributes represent the minimum and maximum index of the choices and may be omitted.
 The `entity` attribute is required and represents the choosing player's entity ID.
 The `source` attribute is required and represents the entity ID of the source of the choice (`1` for mulligans, iow the Game entity).
