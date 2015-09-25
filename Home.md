@@ -1,6 +1,6 @@
-# The PowerLog XML format
+# The HSReplay XML format
 
-PowerLog is a Hearthstone replay format based on the Power.log file format.
+HSReplay is a Hearthstone replay format based on the Power.log file format.
 
 The `main.py` script can process one or more games as input from a `Power.log` or `output_log.txt` file, and output a valid PowerLog XML document.
 
