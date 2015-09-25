@@ -6,25 +6,25 @@ The `main.py` script can process one or more games as input from a `Power.log` o
 
 The basics:
 
-* The root element is `<HearthstoneReplay>`.
+* The root element is `<HSReplay>` and carries a `version` attribute (for the spec), and optionally a `build` attribute for the Hearthstone build. 
 * Each game is contained within a `<Game>` tag.
-* *All* tags may have a `ts` attribute, which denotes the timestamp at which the action happened. This tag is entirely optional, and may be omitted on any number of tags. The timestamp may be one of three formats:
+* *All* non-root tags may have a `ts` attribute, which denotes the timestamp at which the action happened. This tag is entirely optional, and may be omitted on any number of tags. The timestamp may be one of three formats:
  * `hh:mm:ss.mmmmmmm` (eg. `10:25:12.6444350`), as output by the original Power.log
  * `hh:mm:ss` (eg. `10:25:12`)
  * A UNIX epoch with second resolution (eg. `1440150278`). Note that it is generally impossible to get the full datetime from the Power.log file, hence why this isn't default.
 
 For validation, a DTD is available in the repository:
-https://github.com/HearthSim/powerlog/blob/master/powerlog.dtd
+https://github.com/HearthSim/HSReplay/blob/master/powerlog.dtd
 
 ## Entity IDs
-Whenever an attribute is named `entity`, that attribute contains an entity ID. This is a numeric ID which should point to an entity's id which has been previously declared in the `id` attribute of a `GameEntity`, `Player` or `FullEntity` element.
-If the entity ID is not fully numeric, it is the nickname of a player. This is not recommended but an unfortunate consequence of the structuring of Power.log. The Player's entity ID may be obtained through the `ENTITY_ID` TagChange which happens early during the game's creation.
+*All* `entity` entities (as denoted by the DTD) represent and entity ID. This is a numeric ID which should point to an entity's id which has been previously declared in the `id` attribute of a `GameEntity`, `Player` or `FullEntity` element.
+If the entity ID is not fully numeric, it is the nickname of a player. This is not recommended but an unfortunate consequence of the structuring of Power.log. The Player's entity ID may be obtained through the `ENTITY_ID` TagChange which happens early during a game's creation. 
 
 
 ## Game Tags
-Some elements can contain a GameTag as a `tag` attribute. This is a [GameTag](https://github.com/jleclanche/fireplace/wiki/GameTags). It can be expressed as an enum item (eg `CONTROLLER`) or a numeric value (`50` in the case of CONTROLLER).
-The accompanying value is usually an integer. In the case of some tags, it may be the corresponding enum item of the type expected by the GameTag (for example, `PLAYSTATE` could be either `1` or `PLAYING`).
-Note that although string tags are never transferred on the wire, setting string tag values is implicitly supported.
+Some elements can contain a GameTag as a `tag` attribute. This is a [GameTag](https://github.com/jleclanche/fireplace/wiki/GameTags). It *must* expressed as a numeric value. The full list of enums supported by the game is available in the [HearthSim/python-hearthstone](https://github.com/HearthSim/python-hearthstone/blob/master/hearthstone/enums.py) repository.
+Tag values should always be integers. Non-integer values for tag GameTag values is reserved for possible future use.
+The Power.log format outputs human-readable string values for some tag types. Code to parse those back into their numeric format is available [here](https://github.com/HearthSim/HSReplay/blob/master/main.py#L241-L273).
 
 
 ## Tag list
