@@ -1,0 +1,29 @@
+### Dependencies
+
+Server:
+ * Centrifugo ([docs](https://fzambia.gitbooks.io/centrifugal/content/))
+
+HDT:
+ * Own centrifugal implementation
+
+Web client:
+ * centrifuge.js
+ * sha256.js
+ * sockjs (?)
+ * joust
+
+### Live replay session
+
+1. HDT connects to Centrifugo and asks to create a new channel. Centrifugo replies with the created channel. (How to do this?)
+ - Channel can be made public (as in, browsable from the user's page), or accessible only with the URL (shared secret?)
+2. HDT user shares URL.
+3. Web user goes to URL, enters the channel
+  1. Gets the beginning of the match up until now from somewhere...
+    - Is the [`history` method](https://fzambia.gitbooks.io/centrifugal/content/server/api.html) enough to do this? Maybe there's too many messages.
+  2. Listens for further messages
+  3. Forwards everything to Joust
+
+
+### Notes
+
+Make sure the data can't be harmful to the clients as it will essentially not be changed from HDT to web client
