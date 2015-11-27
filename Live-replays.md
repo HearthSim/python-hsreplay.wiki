@@ -20,6 +20,7 @@ Web client:
 3. Web user goes to URL, enters the channel
   1. Gets the beginning of the match up until now from somewhere...
     - Is the [`history` method](https://fzambia.gitbooks.io/centrifugal/content/server/api.html) enough to do this? Maybe there's too many messages.
+    - It would [appear so](https://fzambia.gitbooks.io/centrifugal/content/server/client_protocol.html). `history_lifetime` needs to be configured.
   2. Listens for further messages
   3. Forwards everything to Joust
 
