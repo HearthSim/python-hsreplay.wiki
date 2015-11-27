@@ -27,4 +27,5 @@ Web client:
 
 ### Notes
 
-Make sure the data can't be harmful to the clients as it will essentially not be changed from HDT to web client
+* Make sure the data can't be harmful to the clients as it will essentially not be changed from HDT to web client
+* (Later) `presence` can be used to tell how many concurrent live viewers are there. Once we have enough...
