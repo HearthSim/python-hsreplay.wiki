@@ -7,9 +7,9 @@ HDT:
  * Own centrifugal implementation
 
 Web client:
- * centrifuge.js
+ * [centrifuge.js](https://fzambia.gitbooks.io/centrifugal/content/client/index.html)
  * sha256.js
- * sockjs (?)
+ * sockjs (for compat?)
  * joust
 
 ### Live replay session
