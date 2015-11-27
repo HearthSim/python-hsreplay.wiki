@@ -24,6 +24,13 @@ Web client:
   2. Listens for further messages
   3. Forwards everything to Joust
 
+#### Joust packets
+
+The simplest way to packetize hsreplay is to flush every time a top-level action is closed. This is problematic for Discover... maybe tracking too. Because the choices are blocking and not top-level. But nothing else.
+
+A more complex way is to follow more closely the game's protocol, sending in `ACTION_BEGIN` and `ACTION_END`. Maybe flush every second. This would let us send fewer packets while still respecting choice "waits".
+
+We can also, instead of all that, simply implement a minimum wait time on choices in joust, eg. an animation like Hearthstone does. This solves the problem very neatly.
 
 ### Notes
 
